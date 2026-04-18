@@ -1,0 +1,90 @@
+# ============================================================
+# .gitignore — PT INSP Payroll System
+# ============================================================
+
+# ─── .NET / C# ───────────────────────────────────────────────
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.rsuser
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+TestResults/
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.log
+publish/
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+!**/packages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ─── ASP.NET Core ────────────────────────────────────────────
+*.pfx
+*.p12
+
+# ─── Node.js / Frontend ──────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.vite/
+
+# ─── Environment & Secrets ───────────────────────────────────
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+appsettings.Production.json
+secrets.json
+
+# ─── Docker ──────────────────────────────────────────────────
+# Keep docker-compose files, ignore overrides
+docker-compose.override.yml
+
+# ─── Database ────────────────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.mdf
+*.ldf
+
+# ─── OS & Editor ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/settings.json
+.vscode/launch.json
+*.swp
+*.swo
+
+# ─── Logs & Temp ─────────────────────────────────────────────
+logs/
+*.tmp
+*.temp
+*.bak
+
+# ─── AI / Gemini ─────────────────────────────────────────────
+.gemini/
