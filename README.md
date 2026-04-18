@@ -1,26 +1,46 @@
 # 💰 Sistem Penggajian PT INSP
 
-Sistem penggajian enterprise untuk PT INSP — dibangun dengan arsitektur clean, compliant dengan regulasi PPh 21 TER, dan siap produksi.
+Sistem penggajian enterprise untuk PT INSP — dibangun dengan **Go (Golang)**, Clean Architecture, compliant dengan regulasi **PPh 21 TER 2024**, dan siap produksi di server on-premise.
 
 ## 🚀 Tech Stack
 
-> Stack akan diperbarui seiring perkembangan implementasi.
-
 | Layer | Teknologi |
 |-------|-----------|
-| Backend | ASP.NET Core (Clean Architecture) |
-| Database | PostgreSQL |
+| Backend | **Go (Golang)** — Framework **Gin** / **Echo** |
+| Frontend | **React.js** + **Tailwind CSS** + **ShadcnUI** |
+| Database | **PostgreSQL** |
+| Infra | **Docker** + On-Premise Server |
 | Auth | JWT Bearer |
 | Docs | OpenAPI / Swagger |
 
-## 📁 Struktur Proyek
+> **Kenapa Go?** Super cepat untuk processing ribuan data absensi secara concurrent — cocok untuk skala pabrik besar.
+
+## 📁 Struktur Proyek (Clean Architecture)
 
 ```
 payroll_PT_INSP/
-├── docs/               # Dokumentasi sistem (BRD, ERD, Blueprint)
-├── src/                # Source code (akan ditambahkan)
+├── cmd/
+│   └── api/                # Entry point aplikasi
+├── internal/
+│   ├── delivery/           # Transport layer — HTTP Handlers (Gin/Echo)
+│   ├── usecase/            # Business logic — hitung gaji, lembur, PPh 21
+│   ├── repository/         # Data access — SQL queries ke PostgreSQL
+│   └── entity/             # Domain models — structs
+├── pkg/                    # Shared libs — PDF generator, JWT, helpers
+├── migrations/             # SQL migration files
+├── docs/                   # Dokumentasi sistem (BRD, ERD, Blueprint)
+├── docker-compose.yaml
 └── .gitignore
 ```
+
+## 🧠 Fitur Utama
+
+- **Engine 3-Shift** — Handle crossing day (masuk jam 11 malam, pulang jam 7 pagi) tanpa double counting
+- **Overtime Engine** — Rumus lembur Depnaker: 1.5x jam pertama, 2x jam berikutnya; tarif khusus hari libur nasional & Minggu
+- **Compliance PPh 21 TER** — Skema Tarif Efektif Rata-rata 2024
+- **BPJS Otomatis** — Kesehatan & Ketenagakerjaan sesuai plafon terbaru
+- **Reporting** — Slip gaji PDF, Bank Transfer File (CSV/Excel), Rekap bulanan
+- **Audit Trail** — Setiap record tercatat `created_by`, `updated_by`, `deleted_at`
 
 ## 📄 Dokumentasi
 
